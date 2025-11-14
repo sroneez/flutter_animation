@@ -1,8 +1,15 @@
 import 'package:flutter/material.dart';
 
-class SplashAnimation extends StatelessWidget {
+class SplashAnimation extends StatefulWidget {
   const SplashAnimation({super.key});
 
+  @override
+  State<SplashAnimation> createState() => _SplashAnimationState();
+}
+
+class _SplashAnimationState extends State<SplashAnimation> {
+  late AnimationController animationController;
+  late Animation<double> pageAnimation;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -14,10 +21,18 @@ class SplashAnimation extends StatelessWidget {
             color: Colors.blue,
             shape: BoxShape.circle,
           ),
-          child: Container(
-            decoration: const BoxDecoration(
-              shape: BoxShape.circle,
-              color: Colors.blue,
+          child: GestureDetector(
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => Destination()),
+              );
+            },
+            child: Container(
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+                color: Colors.blue,
+              ),
             ),
           ),
         ),
@@ -33,9 +48,7 @@ class Destination extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.blue,
-      appBar: AppBar(
-        title: const Text('Go Back'),
-      ),
+      appBar: AppBar(title: const Text('Go Back')),
     );
   }
 }
